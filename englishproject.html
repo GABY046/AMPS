@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Internet Evolution Simulator</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #0f172a, #020617);
+    color: white;
+    overflow-x: hidden;
+    transition: background 1s ease;
+}
+
+.container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    opacity: 0.7;
+}
+
+.step {
+    display: none;
+    margin-top: 50px;
+    animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.option {
+    padding: 20px;
+    width: 240px;
+    border-radius: 14px;
+    background: #1e293b;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+    font-size: 16px;
+}
+
+.option:hover {
+    transform: scale(1.07);
+    border-color: #38bdf8;
+    background: #334155;
+}
+
+.progress-bar {
+    width: 70%;
+    height: 14px;
+    background: #1e293b;
+    margin: 40px auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#38bdf8,#22c55e);
+    transition: 0.6s ease;
+}
+
+/* FINAL SCREEN */
+
+.final-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #020617, #000);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fade 1s ease;
+}
+
+.planet {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    box-shadow: 0 0 60px rgba(255,255,255,0.3);
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+.final-title {
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.final-score {
+    font-size: 60px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.restart-btn {
+    padding: 12px 30px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: #38bdf8;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.restart-btn:hover {
+    background: #0ea5e9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Internet Evolution Simulator</h1>
+    <div class="subtitle">Shape the future of the digital world</div>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="step" id="step1">
+        <h2>🌍 Global Access</h2>
+        <div class="options">
+            <div class="option" onclick="choose(15)">Free Basic Internet</div>
+            <div class="option" onclick="choose(5)">Paid Premium Model</div>
+        </div>
+    </div>
+
+    <div class="step" id="step2">
+        <h2>🔐 Security Core</h2>
+        <div class="options">
+            <div class="option" onclick="choose(20)">Strong End-to-End Encryption</div>
+            <div class="option" onclick="choose(5)">Standard Protection</div>
+        </div>
+    </div>
+
+    <div class="step" id="step3">
+        <h2>🌱 Energy Infrastructure</h2>
+        <div class="options">
+            <div class="option" onclick="choose(20)">Renewable Data Centers</div>
+            <div class="option" onclick="choose(5)">Traditional Power Grid</div>
+        </div>
+    </div>
+
+    <div class="step" id="step4">
+        <h2>🧠 Truth Engine</h2>
+        <div class="options">
+            <div class="option" onclick="choose(20)">AI Anti-Misinformation System</div>
+            <div class="option" onclick="choose(5)">Minimal Moderation</div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentStep = 1;
+let score = 0;
+
+document.getElementById("step1").style.display = "block";
+
+function choose(value){
+    score += value;
+    document.getElementById("step"+currentStep).style.display = "none";
+    currentStep++;
+    updateProgress();
+
+    if(currentStep <= 4){
+        document.getElementById("step"+currentStep).style.display = "block";
+    } else {
+        showResult();
+    }
+}
+
+function updateProgress(){
+    document.getElementById("progress").style.width = (currentStep-1)*25 + "%";
+}
+
+function showResult(){
+    document.body.innerHTML = "";
+
+    let planetColor;
+    let title;
+    let bg;
+
+    if(score >= 65){
+        planetColor = "linear-gradient(135deg,#22c55e,#16a34a)";
+        title = "🌍 DIGITAL UTOPIA";
+        bg = "radial-gradient(circle,#052e16,#000)";
+    }
+    else if(score >= 40){
+        planetColor = "linear-gradient(135deg,#3b82f6,#1e3a8a)";
+        title = "⚖ BALANCED NETWORK";
+        bg = "radial-gradient(circle,#1e3a8a,#000)";
+    }
+    else{
+        planetColor = "linear-gradient(135deg,#ef4444,#7f1d1d)";
+        title = "🌑 FRAGILE SYSTEM";
+        bg = "radial-gradient(circle,#7f1d1d,#000)";
+    }
+
+    document.body.style.background = bg;
+
+    document.body.innerHTML = `
+        <div class="final-screen">
+            <div class="planet" style="background:${planetColor};"></div>
+            <div class="final-title">${title}</div>
+            <div class="final-score">${score}</div>
+            <button class="restart-btn" onclick="location.reload()">Restart Simulation</button>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
